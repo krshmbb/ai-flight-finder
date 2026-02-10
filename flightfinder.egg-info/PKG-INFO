@@ -1,0 +1,82 @@
+Metadata-Version: 2.4
+Name: flightfinder
+Version: 0.1.0
+Summary: Minimal FlightFinder CLI
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: openai>=1.0.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7; extra == "dev"
+
+# FlightFinder
+
+Minimal, clean FlightFinder CLI skeleton with stubbed agent/tooling. No real flight APIs yet.
+
+**What it does**
+- Parses CLI args
+- Samples dates across a window
+- Calls a stubbed flight search tool
+- Ranks results by price
+- Prints placeholder offers
+
+**CLI usage**
+```bash
+python3 -m flightfinder.main \
+  --from NYC \
+  --to LON \
+  --start 2026-03-01 \
+  --end 2026-03-10 \
+  --ai-api-key test_key
+```
+
+**Local setup**
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .[dev]
+```
+
+**Run tests**
+```bash
+pytest -q
+```
+
+**Required args**
+- `--from`
+- `--to`
+- `--start` (YYYY-MM-DD)
+- `--end` (YYYY-MM-DD)
+
+**Optional args**
+- `--trip` one_way|round_trip (default one_way)
+- `--cabin` economy|premium|business|first (default economy)
+- `--max-stops` 0|1|2 (default 1)
+- `--currency` USD (default USD)
+- `--dates-sample` int (default 5)
+- `--max-results` int (default 5)
+- `--json` (boolean)
+- `--debug` (boolean)
+- `--ai-api-key` (string)
+- `--model` (default gpt-4o-mini)
+- `--max-tool-rounds` int (default 3)
+
+**Key handling behavior**
+- API key is required.
+- `--ai-api-key` overrides `AI_API_KEY` and `FLIGHTFINDER_AI_API_KEY`.
+- The key is never logged or printed.
+
+**Tool contract: `search_flights`**
+- Inputs: origin, destination, departure_date, constraints
+- Output: list of `FlightOffer`
+- This version calls a stubbed provider. TODOs mark where a real flight API would be wired.
+
+**Definition of done**
+- `python -m flightfinder.main ...` runs end-to-end with stubbed results.
+- CLI validates inputs and exits 0 on success.
+- JSON output works with `--json`.
+- Tests pass with pytest.
+
+**Non-goals**
+- No live flight API integration
+- No LLM calls
+- No persistence or caching
